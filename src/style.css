@@ -48,7 +48,7 @@ body {
   margin-top: 8px;
 }
 
-/* Responsive background like before */
+/* Responsive background */
 @media screen and (max-width: 1000px) {
   body {
     background-size: 125vw auto;
@@ -78,7 +78,6 @@ body {
   }
 }
 
-/* React root wrapper (Vite React uses #root, not #app) */
 #root {
   width: 100%;
 }
@@ -100,7 +99,6 @@ body {
   display: block;
 }
 
-/* default: show desktop header */
 .headerImg--mobile {
   display: none;
 }
@@ -108,7 +106,6 @@ body {
   display: block;
 }
 
-/* when answers become 1 column, switch header image */
 @media screen and (max-width: 700px) {
   .headerImg--desktop {
     display: none;
@@ -134,7 +131,7 @@ body {
 
   .optionsWrapper {
     width: 100%;
-    max-width: 520px;  /* keeps it straight + not too wide */
+    max-width: 520px;
     margin: 16px auto 0;
     padding: 12px;
     display: flex;
@@ -154,7 +151,6 @@ body {
     font-size: 1.15em;
   }
 
-  /* prevent hover scaling from causing weird “not straight” feel on touch */
   button:hover {
     transform: none;
   }
@@ -167,8 +163,8 @@ h1[data-type="display"] {
   font-weight: 700;
   text-align: center;
 
-  margin-top: 24px;     /* was 8vh (too much) */
-  margin-bottom: 16px;  /* was 40px */
+  margin-top: 24px;
+  margin-bottom: 16px;
   color: #1a1a1a;
 }
 
@@ -190,16 +186,16 @@ h2 {
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
-  padding: 0 24px 48px; /* side padding + bottom padding */
+  padding: 0 24px 48px;
 }
 
-/* --- Quiz layout (same as your Vue CSS) --- */
+/* --- Quiz layout --- */
 .questionContainer {
   padding: 20px;
   text-align: center;
   width: 100%;
   max-width: 100%;
-  margin-top: 12px;    /* was 6vh */
+  margin-top: 12px;
   margin-bottom: 32px;
   align-items: center;
 }
@@ -208,7 +204,7 @@ h2 {
   background-color: rgb(244, 244, 244);
   padding: 14px;
   margin: 20px auto 0;
-  width: min(920px, 92vw);   /* <-- wider */
+  width: min(920px, 92vw);
 }
 
 .optionsContainer {
@@ -241,10 +237,10 @@ h2 {
   margin-top: 8px;
 }
 
-/* --- Buttons: white base, black hover, scale --- */
+/* --- Buttons --- */
 button {
   font-family: "Roboto", sans-serif;
-  font-weight: 700;          /* matches the bold look in the example */
+  font-weight: 700;
   font-size: 1.25em;
 
   width: 100%;
@@ -256,11 +252,11 @@ button {
   background: #000;
   color: #fff;
 
-  border: 2px solid #000;    /* border exists already so hover doesn't "jump" */
-  border-radius: 0;          /* square corners like in the screenshot */
+  border: 2px solid #000;
+  border-radius: 0;
   box-shadow: none;
 
-  transition: none;          /* instant change */
+  transition: none;
 }
 
 button:not(:disabled):hover {
@@ -269,22 +265,19 @@ button:not(:disabled):hover {
   border-color: #000;
 }
 
-/* keyboard focus */
 button:focus-visible {
   outline: 3px solid #000;
   outline-offset: 3px;
 }
 
-/* disabled */
 button:disabled {
   background: #DDDDDD;
   color: #1a1a1a;
   border-color: #DDDDDD;
   cursor: not-allowed;
-  opacity: 1;              /* remove fading */
+  opacity: 1;
 }
 
-/* Correct / incorrect like before */
 button.correct {
   background-color: #4DC14D;
   color: #000;
@@ -304,7 +297,7 @@ button.incorrect:not(:disabled):hover {
   border-color: transparent;
 }
 
-/* Next / Retry buttons (smaller) */
+
 button.nextButton,
 button.retryButton {
   margin-top: 20px;
@@ -326,7 +319,7 @@ button.retryButton {
   padding-top: 24px;
 }
 
-/* --- Results table styles (matches the “clean card” vibe) --- */
+/* --- Results table styles --- */
 .resultsTableWrapper {
   width: min(1100px, 92vw);
   margin-top: 24px;
