@@ -1,0 +1,406 @@
+:root {
+  --display-size: 3.75rem;
+  --display-line: 4.375rem;
+
+  --title-1-size: 2.5rem;
+  --title-1-line: 2.8125rem;
+
+  --title-2-size: 1.875rem;
+  --title-2-line: 2.1875rem;
+
+  --title-3-size: 1.375rem;
+  --title-3-line: 1.75rem;
+}
+
+html {
+  font-size: 100%;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-width: 320px;
+  min-height: 100vh;
+  height: auto;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.bodyText {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: #1a1a1a;
+  margin-top: 8px;
+}
+
+/* Responsive background like before */
+@media screen and (max-width: 1000px) {
+  body {
+    background-size: 125vw auto;
+    background-position: top center;
+  }
+}
+@media screen and (max-width: 800px) {
+  body {
+    background-size: 150vw auto;
+    background-position: top center;
+  }
+}
+@media screen and (max-width: 650px) {
+  body {
+    background-size: 200vw auto;
+    background-position: top center;
+  }
+}
+@media screen and (max-width: 500px) {
+  body {
+    background-size: 300vw auto;
+  }
+}
+@media screen and (max-width: 300px) {
+  body {
+    background-size: 500vw auto;
+  }
+}
+
+/* React root wrapper (Vite React uses #root, not #app) */
+#root {
+  width: 100%;
+}
+
+.page {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.topHeader {
+  width: 100%;
+}
+
+.headerImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* default: show desktop header */
+.headerImg--mobile {
+  display: none;
+}
+.headerImg--desktop {
+  display: block;
+}
+
+/* when answers become 1 column, switch header image */
+@media screen and (max-width: 700px) {
+  .headerImg--desktop {
+    display: none;
+  }
+  .headerImg--mobile {
+    display: block;
+  }
+  h1[data-type="display"] {
+    font-size: 2.6rem;
+    line-height: 3.0rem;
+    margin-top: 16px;
+    margin-bottom: 10px;
+  }
+
+  .questionContainer h1 {
+    font-size: 1.8rem;
+    line-height: 2.1rem;
+    padding: 0 8px;
+  }
+  .appContainer {
+    padding: 0 16px 32px;
+  }
+
+  .optionsWrapper {
+    width: 100%;
+    max-width: 520px;  /* keeps it straight + not too wide */
+    margin: 16px auto 0;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .optionsContainer {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  button {
+    height: 86px;
+    font-size: 1.15em;
+  }
+
+  /* prevent hover scaling from causing weird “not straight” feel on touch */
+  button:hover {
+    transform: none;
+  }
+}
+
+h1[data-type="display"] {
+  font-family: "Roboto", sans-serif;
+  font-size: var(--display-size);
+  line-height: var(--display-line);
+  font-weight: 700;
+  text-align: center;
+
+  margin-top: 24px;     /* was 8vh (too much) */
+  margin-bottom: 16px;  /* was 40px */
+  color: #1a1a1a;
+}
+
+h1 {
+  font-family: 'Roboto', sans-serif;
+  font-size: var(--title-1-size);
+  line-height: var(--title-1-line);
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+h2 {
+  font-size: 1.8em;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.appContainer {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px 48px; /* side padding + bottom padding */
+}
+
+/* --- Quiz layout (same as your Vue CSS) --- */
+.questionContainer {
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 12px;    /* was 6vh */
+  margin-bottom: 32px;
+  align-items: center;
+}
+
+.optionsWrapper {
+  background-color: rgb(244, 244, 244);
+  padding: 14px;
+  margin: 20px auto 0;
+  width: min(920px, 92vw);   /* <-- wider */
+}
+
+.optionsContainer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.feedbackContainer {
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedbackContainer p {
+  margin-top: 20px;
+  color: #1a1a1a;
+}
+
+.quizMeta {
+  width: fit-content;
+  margin: 0 auto 12px;
+  text-align: center;
+}
+
+.quizMeta .bodyText {
+  margin-top: 8px;
+}
+
+/* --- Buttons: white base, black hover, scale --- */
+button {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;          /* matches the bold look in the example */
+  font-size: 1.25em;
+
+  width: 100%;
+  height: 96px;
+
+  padding: 18px 24px;
+  cursor: pointer;
+
+  background: #000;
+  color: #fff;
+
+  border: 2px solid #000;    /* border exists already so hover doesn't "jump" */
+  border-radius: 0;          /* square corners like in the screenshot */
+  box-shadow: none;
+
+  transition: none;          /* instant change */
+}
+
+button:not(:disabled):hover {
+  background: #fff;
+  color: #000;
+  border-color: #000;
+}
+
+/* keyboard focus */
+button:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+/* disabled */
+button:disabled {
+  background: #DDDDDD;
+  color: #1a1a1a;
+  border-color: #DDDDDD;
+  cursor: not-allowed;
+  opacity: 1;              /* remove fading */
+}
+
+/* Correct / incorrect like before */
+button.correct {
+  background-color: #4DC14D;
+  color: #000;
+  border-color: #4DC14D;
+}
+
+button.incorrect {
+  background-color: #DC1919;
+  color: #fff;
+  border-color: #DC1919;
+}
+
+button.correct:not(:disabled):hover,
+button.incorrect:not(:disabled):hover {
+  background-color: inherit;
+  color: inherit;
+  border-color: transparent;
+}
+
+/* Next / Retry buttons (smaller) */
+button.nextButton,
+button.retryButton {
+  margin-top: 20px;
+  padding: 20px 20px;
+  width: min(420px, 80vw);
+  height: 10vh;
+  text-align: center;
+  font-size: 1.5em;
+}
+
+/* --- Results page --- */
+.resultsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  width: 100%;
+  padding-top: 24px;
+}
+
+/* --- Results table styles (matches the “clean card” vibe) --- */
+.resultsTableWrapper {
+  width: min(1100px, 92vw);
+  margin-top: 24px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0px 5px 10px rgb(210, 210, 210);
+  overflow: auto;
+}
+
+.resultsTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  color: #1a1a1a;
+}
+
+.resultsTable th,
+.resultsTable td {
+  padding: 14px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.resultsTable th {
+  font-family: "Roboto", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.resultsTable td {
+  font-family: "Roboto", sans-serif;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.muted {
+  color: rgba(0, 0, 0, 0.65);
+  font-size: 0.95em;
+}
+
+.pill {
+  font-weight: 500;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.pillOk {
+  color: #1a1a1a;
+}
+
+.pillBad {
+  color: #1a1a1a;
+}
+
+@media (max-width: 700px) {
+  .optionsWrapper {
+    width: 100% !important;
+    max-width: 520px !important;
+    margin: 16px auto 0 !important;
+    padding: 12px !important;
+    display: block !important;
+  }
+
+  .optionsContainer {
+    grid-template-columns: 1fr !important;
+  }
+
+  button {
+    height: 86px !important;
+    font-size: 1.15em !important;
+    width: 100% !important;
+  }
+
+  button:hover {
+    transform: none !important;
+  }
+}
