@@ -1,73 +1,107 @@
-# React + TypeScript + Vite
+# React Quiz App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A quiz application built with **React** and **TypeScript** for the Veebiarenduse praktikandi kodutöö 2026 assignment.
 
-Currently, two official plugins are available:
+## Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+https://react-quiz-app-juri.netlify.app
 
-## React Compiler
+## GitHub Repository
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+https://github.com/jurits13/react-quiz-app
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Project Description
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+This project is an interactive quiz application that tests the user's knowledge with multiple-choice questions.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* Multiple quiz questions
+* Each question has several answer options
+* Questions are shown one at a time
+* Immediate feedback after answering
+* Final results displayed in a table
+* Final score with a message
+* Restart quiz functionality
+* Responsive layout
+* Styled with custom CSS
+* End-to-end tests written with Playwright
+
+
+## Technologies Used
+
+* React
+* TypeScript
+* Vite
+* CSS
+* Playwright
+* Netlify
+
+
+## Getting Started
+
+### Clone repository
+
+```bash
+git clone https://github.com/jurits13/react-quiz-app.git
+cd react-quiz-app
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Install dependencies
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+### Run development server
+
+```bash
+npm run dev
+```
+
+App will run at:
+
+```
+http://localhost:5173
+```
+
+
+## Build for production
+
+```bash
+npm run build
+```
+
+
+## Run Playwright tests
+
+```bash
+npm run test:e2e
+```
+
+
+## Project Structure
+
+```
+react-quiz-app/
+├── src/
+│   ├── components/
+│   ├── data/
+│   ├── types/
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── style.css
+├── tests/
+│   └── quiz.spec.ts
+├── index.html
+├── package.json
+├── tsconfig.json
+├── playwright.config.ts
+└── README.md
+```
+
+
+## Author
+
+Jüri Tõmbaljuk
